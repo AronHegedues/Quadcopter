@@ -31,4 +31,4 @@ debug: $(OBJECTS) $(MAIN_PATH)
 	$(CXX) -I $(HEADER_PATH) -o $@ $^ $(DEBUG_FLAGS)
 
 clean:
-	rm -f *.o main sanitized debug cli_tests
+	rm -f *.o main sanitized debug 

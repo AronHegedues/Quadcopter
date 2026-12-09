@@ -1,6 +1,11 @@
 **/*.o
 
-lib/main 
-lib/sanitized 
+lib/main
+lib/sanitized
 lib/debug
 lib/debug_sanitized
+
+client/client_main
+client/client_sanitized
+client/client_debug
+client/client_debug_sanitized
