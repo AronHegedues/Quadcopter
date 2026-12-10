@@ -8,7 +8,6 @@
 #include <cstring>
 #include <cstdlib>
 #include <iostream>
-#include <array>
 
 
 #include "receiver.hpp"
