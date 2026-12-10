@@ -11,10 +11,10 @@
 
 
 Receiver::Receiver(uint16_t PORT)
-    : {
+    : sockfd_(-1) {
         struct sockaddr_in servaddr, cliaddr;
       
-        if ((sockfd = socket(AF_INET, SOCK_DGRAM, 0)) < 0) {
+        if ((sockfd_ = socket(AF_INET, SOCK_DGRAM, 0)) < 0) {
           perror("socket creation failed");
           exit(EXIT_FAILURE);
         }
@@ -28,7 +28,7 @@ Receiver::Receiver(uint16_t PORT)
         servaddr.sin_port = htons(PORT);
       
         // Bind the socket with the server address
-        if (bind(sockfd, (const struct sockaddr *)&servaddr, sizeof(servaddr)) < 0) {
+        if (bind(sockfd_, (const struct sockaddr *)&servaddr, sizeof(servaddr)) < 0) {
           perror("bind failed");
           exit(EXIT_FAILURE);
         }
@@ -39,11 +39,12 @@ Receiver::Receiver(uint16_t PORT)
 }
 
 Receiver::~Receiver() {
-    close(sockfd);
+    close(sockfd_);
 }
 
-void Receive::receiveThrottle(std::array<float, 4> throttles) {
-    recvfrom(sockfd, throttles.data(), sizeof(throttles), MSG_WAITALL,
+void Receiver::receiveThrottle(std::array<float, 4> &throttles) {
+    recvfrom(sockfd_, throttles.data(), sizeof(throttles), MSG_WAITALL,
                  (struct sockaddr *)&cliaddr, &len);
+    
     
 }

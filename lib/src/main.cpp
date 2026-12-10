@@ -7,7 +7,7 @@
 #include "steering.hpp"
 
  
-void interruptHandler(int _) {
+void interruptHandler(int) {
     gpioTerminate();
     exit(1);
 }

@@ -11,10 +11,10 @@ public:
     explicit Receiver(uint16_t PORT);
     ~Receiver();
     
-    void receiveThrottle(std::array<float, 4> throttles); 
+    void receiveThrottle(std::array<float, 4> &throttles); 
 
 private:
-    int sockfd;
+    int sockfd_;
 };
 
 
