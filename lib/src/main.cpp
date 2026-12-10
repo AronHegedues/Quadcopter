@@ -7,12 +7,13 @@
 #include "steering.hpp"
 
  
-void interruptHandler(int a) {
+void interruptHandler(int _) {
     gpioTerminate();
     exit(1);
 }
 
 int main() {
+    /* 
     if (gpioCfgClock(1, 1, 0) < 0) {
         throw std::runtime_error("gpioCfgClock(1us) failed");
     }
@@ -21,8 +22,6 @@ int main() {
         throw std::runtime_error("gpioInitialise failed. Did you use sudo?");
     }
     
-    EngineController engines({5, 23, 20, 27});
-    Steering steering(engines);
 
     signal(SIGINT, interruptHandler);   // for ctrl+c
     
@@ -31,7 +30,7 @@ int main() {
         gpioSleep(PI_TIME_RELATIVE, 0, 2000);
     }
 
-    steering.listen();
+    */
 
     return 0;
 }
