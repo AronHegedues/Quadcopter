@@ -34,8 +34,6 @@ Receiver::Receiver(uint16_t PORT)
         }
       
         socklen_t len;
-
-        len = sizeof(cliaddr); 
 }
 
 Receiver::~Receiver() {
@@ -43,6 +41,8 @@ Receiver::~Receiver() {
 }
 
 void Receiver::receiveThrottle(std::array<float, 4> &throttles) {
+    struct sockaddr_in cliaddr;
+    int len = sizeof(cliaddr); 
     recvfrom(sockfd_, throttles.data(), sizeof(throttles), MSG_WAITALL,
                  (struct sockaddr *)&cliaddr, &len);
     
