@@ -13,7 +13,6 @@
 int main() {
   int sockfd;
   char buffer[MAXLINE];
-  const char *hello = "Hello from server";
   struct sockaddr_in servaddr, cliaddr;
 
   if ((sockfd = socket(AF_INET, SOCK_DGRAM, 0)) < 0) {
@@ -43,10 +42,12 @@ int main() {
   n = recvfrom(sockfd, (char *)buffer, MAXLINE, MSG_WAITALL,
                (struct sockaddr *)&cliaddr, &len);
   buffer[n] = '\0';
-  printf("Client : %s\n", buffer);
-  sendto(sockfd, (const char *)hello, strlen(hello), MSG_CONFIRM,
+  std::cout << "Client : %s\n";
+
+  char message[1024];
+  std::cin.getline(message, sizeof(message));
+  sendto(sockfd, (const char *)message, strlen(message), MSG_CONFIRM,
          (const struct sockaddr *)&cliaddr, len);
-  std::cout << "Hello message sent." << std::endl;
 
   return 0;
 }
