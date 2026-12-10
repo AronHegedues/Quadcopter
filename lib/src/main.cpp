@@ -1,6 +1,6 @@
 #include <pigpio.h>
-#include <signal.h>
-#include <stdexcept>
+#include <iostream>
+#include <unistd.h>
 
 #include "main.hpp"
 #include "engine_controller.hpp"
@@ -31,6 +31,20 @@ int main() {
     }
 
     */
+
+    Receiver receiver(8080);
+
+    while (true) {
+        std::array<float, 4> throttles;
+        receiver.receiveThrottle(throttles);
+
+        for (int i = 0; i < 4; i++) {
+            std::cout << "Throttle " << i << ": " << throttles[i] << std::endl;
+        }
+
+        usleep(8000);
+    
+    }
 
     return 0;
 }

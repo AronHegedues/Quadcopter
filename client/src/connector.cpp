@@ -1,6 +1,8 @@
-#include <bits/stdc++.h>
 #include <sys/socket.h>
 #include <netinet/in.h>
+#include <cstring>
+#include <cstdlib>
+#include <iostream>
 
 #include "connector.hpp"
 
@@ -12,7 +14,7 @@ Connector::Connector(char *ipv4, uint16_t port)
     
         sockfd = socket(AF_INET, SOCK_DGRAM, 0);
         if (sockfd < 0) {
-            perror("socket creation failed");
+            std::cerr << "socket creation failed" << std::endl;
             exit(EXIT_FAILURE);
         }
     

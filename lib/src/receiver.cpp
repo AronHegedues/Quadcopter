@@ -1,4 +1,3 @@
-#include <bits/stdc++.h>
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
@@ -6,6 +5,9 @@
 #include <string.h>
 #include <sys/types.h>
 #include <unistd.h>
+#include <cstring>
+#include <cstdlib>
+#include <iostream>
 
 #include "receiver.hpp"
 
@@ -15,8 +17,8 @@ Receiver::Receiver(uint16_t PORT)
         struct sockaddr_in servaddr;
       
         if ((sockfd_ = socket(AF_INET, SOCK_DGRAM, 0)) < 0) {
-          perror("socket creation failed");
-          exit(EXIT_FAILURE);
+            std::cerr << "socket creation failed" << std::endl;
+            exit(EXIT_FAILURE);
         }
       
         memset(&servaddr, 0, sizeof(servaddr));
@@ -26,8 +28,8 @@ Receiver::Receiver(uint16_t PORT)
         servaddr.sin_port = htons(PORT);
       
         if (bind(sockfd_, (const struct sockaddr *)&servaddr, sizeof(servaddr)) < 0) {
-          perror("bind failed");
-          exit(EXIT_FAILURE);
+            std::cerr << "bind failed" << std::endl;
+            exit(EXIT_FAILURE);
         }
 }
 
