@@ -12,7 +12,7 @@
 
 Receiver::Receiver(uint16_t PORT)
     : sockfd_(-1) {
-        struct sockaddr_in servaddr, cliaddr;
+        struct sockaddr_in servaddr;
       
         if ((sockfd_ = socket(AF_INET, SOCK_DGRAM, 0)) < 0) {
           perror("socket creation failed");

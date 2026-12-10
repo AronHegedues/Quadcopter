@@ -15,6 +15,8 @@ public:
 
 private:
     int sockfd_;
+    struct sockaddr_in cliaddr;
+    int len;
 };
 
 
