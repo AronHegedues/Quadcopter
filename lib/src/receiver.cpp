@@ -22,27 +22,25 @@ Receiver::Receiver(uint16_t PORT)
         memset(&servaddr, 0, sizeof(servaddr));
         memset(&cliaddr, 0, sizeof(cliaddr));
       
-        // Filling server information
-        servaddr.sin_family = AF_INET; // IPv4
+        servaddr.sin_family = AF_INET; 
         servaddr.sin_addr.s_addr = INADDR_ANY;
         servaddr.sin_port = htons(PORT);
       
-        // Bind the socket with the server address
         if (bind(sockfd_, (const struct sockaddr *)&servaddr, sizeof(servaddr)) < 0) {
           perror("bind failed");
           exit(EXIT_FAILURE);
         }
-      
-        socklen_t len;
 }
 
 Receiver::~Receiver() {
-    close(sockfd_);
+    if (sockfd_ >= 0) {
+        close(sockfd_);
+    }
 }
 
 void Receiver::receiveThrottle(std::array<float, 4> &throttles) {
     struct sockaddr_in cliaddr;
-    int len = sizeof(cliaddr); 
+    socklen_t len = sizeof(cliaddr); 
     recvfrom(sockfd_, throttles.data(), sizeof(throttles), MSG_WAITALL,
                  (struct sockaddr *)&cliaddr, &len);
     
