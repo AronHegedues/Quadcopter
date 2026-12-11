@@ -21,6 +21,21 @@ Receiver::Receiver(uint16_t PORT)
             std::cerr << "socket creation failed" << std::endl;
             exit(EXIT_FAILURE);
         }
+
+        /* 
+        // minimize the receive buffer size to reduce latency
+        int recvbuf = 2048;
+        if (setsockopt(sockfd_, SOL_SOCKET, SO_RCVBUF, &recvbuf, sizeof(recvbuf)) < 0) {
+            std::cerr << "Failed to set SO_RCVBUF: " << std::strerror(errno) << std::endl;
+        }
+
+        struct timeval tv {};
+        tv.tv_sec = 0;
+        tv.tv_usec = 100000; // 100 ms
+        if (setsockopt(sockfd_, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv)) < 0) {
+            std::cerr << "Failed to set SO_RCVTIMEO: " << std::strerror(errno) << std::endl;
+        }
+        */
       
         memset(&servaddr, 0, sizeof(servaddr));
       
@@ -40,11 +55,26 @@ Receiver::~Receiver() {
     }
 }
 
-void Receiver::receiveThrottle(std::array<float, 4> &throttles) {
+void Receiver::receiveInput(std::array<float, 4> &input) {
     struct sockaddr_in cliaddr;
     socklen_t len = sizeof(cliaddr); 
-    recvfrom(sockfd_, throttles.data(), sizeof(throttles), MSG_WAITALL,
+    int resp = recvfrom(sockfd_, input.data(), sizeof(input), MSG_WAITALL,
                  (struct sockaddr *)&cliaddr, &len);
-    
-    
+
+    if (resp < 0) {
+        input.fill(0.0f);
+    }
+}
+
+void Receiver::input2Throttle(const std::array<float, 4> &input, std::array<float, 4> &throttles) {
+    float leftX = input[0];
+    float leftY = input[1];
+    float rightTrigger = input[2];
+    float leftTrigger = input[3];
+
+    throttles[0] = (leftY + leftX) * rightTrigger; // Front Left
+    throttles[1] = (leftY - leftX) * rightTrigger; // Front Right
+    throttles[2] = (leftY - leftX) * rightTrigger; // Rear Left
+    throttles[3] = (leftY + leftX) * rightTrigger; // Rear Right
+
 }
