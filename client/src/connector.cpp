@@ -9,8 +9,6 @@
 
 Connector::Connector(char *ipv4, uint16_t port)
     : IPV4(std::move(ipv4)), PORT(port) {
-        int sockfd;
-        struct sockaddr_in servaddr;
     
         sockfd = socket(AF_INET, SOCK_DGRAM, 0);
         if (sockfd < 0) {

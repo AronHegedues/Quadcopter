@@ -16,7 +16,8 @@ int main() {
         for (int i = 0; i < 4; i++) {
             std::cout << "Throttle " << i << ": " << throttles[i] << std::endl;
         }
-        SDL_Delay(20);
+        connector.sendThrottle(throttles);
+        SDL_Delay(8);
     }
 
     return 0;
