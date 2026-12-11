@@ -23,15 +23,13 @@ int main() {
         throw std::runtime_error("gpioInitialise failed. Did you use sudo?");
     }
     
-
     signal(SIGINT, interruptHandler);   // for ctrl+c
     
     for (int i = 0; i < 1000; ++i) {
         engines.disarm();
         gpioSleep(PI_TIME_RELATIVE, 0, 2000);
     }
-
-    */
+    */ 
 
     Receiver receiver(8080);
 

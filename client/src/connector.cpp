@@ -15,6 +15,20 @@ Connector::Connector(char *ipv4, uint16_t port)
             std::cerr << "socket creation failed" << std::endl;
             exit(EXIT_FAILURE);
         }
+
+        // minimize the send buffer size to reduce latency
+        int sndbuf = 2048; 
+        if (setsockopt(sockfd, SOL_SOCKET, SO_SNDBUF, &sndbuf, sizeof(sndbuf)) < 0) {
+            std::cerr << "Failed to set SO_SNDBUF: " << std::strerror(errno) << std::endl;
+        }
+
+        struct timeval tv {};
+        tv.tv_sec = 0;
+        tv.tv_usec = 100000; // 100 ms
+        if (setsockopt(sockfd, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof(tv)) < 0) {
+            std::cerr << "Failed to set SO_SNDTIMEO: " << std::strerror(errno) << std::endl;
+        }
+      
     
         memset(&servaddr, 0, sizeof(servaddr));
     

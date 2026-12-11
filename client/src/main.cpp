@@ -8,7 +8,7 @@
 // from https://glusoft.com/sdl3-tutorials/use-gamepads-joysticks-sdl3/
 int main() {
     Gamepad gamepad;
-    char *IPV4 = (char *) "192.168.178.161";
+    char *IPV4 = (char *) "192.168.178.94";
     Connector connector(IPV4, 8080);
 
     while (true) {
