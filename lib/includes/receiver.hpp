@@ -11,7 +11,8 @@ public:
     explicit Receiver(uint16_t PORT);
     ~Receiver();
     
-    void receiveThrottle(std::array<float, 4> &throttles); 
+    void receiveInput(std::array<float, 4> &input);
+    void input2Throttle(const std::array<float, 4> &input, std::array<float, 4> &throttles);
 
 private:
     int sockfd_;
